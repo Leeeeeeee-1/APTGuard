@@ -1,0 +1,118 @@
+{
+  "_comment": "APTGuard configuration template. Copy to config.json and edit. All values are local-first defaults.",
+
+  "server": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "open_browser": true,
+    "access_token": "",
+    "_access_token_help": "Required only when host is not a loopback address. Leave empty for 127.0.0.1."
+  },
+
+  "capture": {
+    "enabled": true,
+    "iface": null,
+    "bpf": null,
+    "duration": 0,
+    "max_flows": 20000,
+    "max_ts_samples": 200,
+    "max_pcap_packets": 2000000,
+    "netstat_interval": 10
+  },
+
+  "analysis": {
+    "heartbeat_min_samples": 6,
+    "heartbeat_cv_max": 0.15,
+    "beacon_min_period": 5,
+    "exfil_single_bytes": 10485760,
+    "exfil_slow_bytes": 1048576,
+    "scan_distinct_ports": 15,
+    "scan_syn_rst_ratio": 0.6,
+    "lateral_distinct_hosts": 20,
+    "dns_tunnel_label_len": 40,
+    "dns_txt_large": 200,
+    "dns_dga_entropy": 3.6,
+    "memscan_enabled": true,
+    "memscan_max_procs": 300,
+    "memscan_max_regions": 50000,
+    "memscan_max_report_regions": 10,
+    "memscan_time_budget": 60,
+    "sysmon_max_events": 2000,
+    "_correlation_generic_procs_help": "Process names too common to link attack-chain findings BY NAME. They still link by exact PID. Empty list = link by every name (old behavior).",
+    "correlation_generic_procs": [
+      "svchost.exe", "services.exe", "lsass.exe", "csrss.exe", "winlogon.exe",
+      "wininit.exe", "smss.exe", "explorer.exe", "dwm.exe", "conhost.exe",
+      "cmd.exe", "powershell.exe", "pwsh.exe", "powershell_ise.exe", "rundll32.exe",
+      "regsvr32.exe", "dllhost.exe", "taskhostw.exe", "taskhost.exe", "wmiprvse.exe",
+      "mmc.exe", "mshta.exe", "wscript.exe", "cscript.exe", "werfault.exe",
+      "searchindexer.exe", "searchprotocolhost.exe", "runtimebroker.exe", "sihost.exe",
+      "ctfmon.exe", "spoolsv.exe", "fontdrvhost.exe", "lsaiso.exe", "notepad.exe",
+      "msiexec.exe", "wuauclt.exe", "backgroundtaskhost.exe", "applicationframehost.exe",
+      "system"
+    ]
+  },
+
+  "intel": {
+    "online_lookup": false,
+    "max_iocs_per_type": 100000,
+    "max_iocs_total": 400000,
+    "max_value_len": 512,
+    "providers": []
+  },
+
+  "geoip": {
+    "foreign_weight": 1.3,
+    "home_country": "CN"
+  },
+
+  "execute": {
+    "allow_disposition": true,
+    "allow_system_elevation": true,
+    "require_confirm": true
+  },
+
+  "audit": {
+    "path": "audit.log.jsonl",
+    "max_entries": 50000,
+    "max_param_len": 2000,
+    "max_output_len": 8000
+  },
+
+  "limits": {
+    "max_upload_mb": 512,
+    "pcap_dir_max_files": 50,
+    "pcap_dir_max_mb": 4096
+  },
+
+  "paths": {
+    "_comment": "Where the web UI writes generated reports and uploaded pcaps, and where disposition keeps files and registry exports it removes (relative to the working directory).",
+    "reports": "reports",
+    "uploads": "pcap_uploads",
+    "quarantine": "quarantine"
+  },
+
+  "aitools": {
+    "_comment": "project_dirs: repositories whose own .mcp.json / .claude/skills etc. should be inventoried too (the folders Claude Code lists as opened are added automatically). The home folder is never walked.",
+    "enabled": true,
+    "project_dirs": []
+  },
+
+  "incident": {
+    "duration": 120,
+    "offline": true
+  },
+
+  "ai": {
+    "_comment": "AI-agent session risk detection. All local; nothing uploaded.",
+    "scan_sessions": true,
+    "online_refresh": false,
+    "_atr_rules_dir_help": "Path to a downloaded Agent Threat Rules (ATR) corpus (MIT). Leave null to use only the built-in ruleset. Refresh with: python main.py --refresh-ai-intel",
+    "atr_rules_dir": null,
+    "atr_status": ["stable", "experimental"],
+    "bad_names": [],
+    "max_files": 200,
+    "max_events": 5000,
+    "max_file_bytes": 8388608,
+    "max_event_chars": 4000
+  }
+}

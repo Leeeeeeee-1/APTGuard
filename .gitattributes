@@ -1,0 +1,17 @@
+# Windows batch files must keep CRLF line endings or cmd.exe can mis-parse them.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.iss text eol=crlf
+
+# Everything else is plain text with LF.
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+*.spec text eol=lf
+
+# Vendored, minified third-party file: never touch its line endings or diff it.
+aptguard/web/echarts.min.js -text -diff linguist-vendored

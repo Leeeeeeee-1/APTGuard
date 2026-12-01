@@ -1,0 +1,17 @@
+{
+  "_comment": "APTGuard IOC store template. Copy to iocs.json. Domain IOCs use suffix match.",
+  "version": 1,
+  "ip": {
+    "203.0.113.66": {"confidence": 90, "source": "example-feed", "family": "DemoC2", "tags": ["c2"], "note": "demo malicious C2"}
+  },
+  "domain": {
+    "evil-c2.example": {"confidence": 95, "source": "example-feed", "family": "DemoC2", "tags": ["c2"]},
+    "tunnel.bad.example": {"confidence": 80, "source": "example-feed", "family": "DNSTunnel", "tags": ["dns-tunnel"]}
+  },
+  "process": {
+    "mimikatz.exe": {"confidence": 95, "source": "builtin", "family": "CredDump", "tags": ["credential-access"]}
+  },
+  "hash": {
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": {"confidence": 50, "source": "example-feed", "note": "empty-file sha256 placeholder"}
+  }
+}

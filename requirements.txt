@@ -1,0 +1,12 @@
+scapy>=2.5.0
+flask>=2.0.0
+# Enables loading the open ATR AI-threat-rule corpus (YAML) and reading/editing Continue's
+# YAML configs (without it those files are listed as unreadable). Built-in AI rules and
+# every other tool's JSON/TOML configs work without it.
+PyYAML>=5.3
+# Lists and stops the processes of a quarantined MCP server. Required: without it the code falls
+# back to PowerShell / ps, which is the least tested path (and PowerShell 2.0 on Windows 7 lacks it).
+psutil>=5.9
+# Windows-only runtime deps (installed automatically on Windows):
+#   pywin32 ; sys_platform == "win32"
+# Packet capture on Windows requires Npcap (https://npcap.com/), install separately.

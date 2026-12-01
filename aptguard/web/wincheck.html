@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APTGuard Windows 验证清单</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wincheck.css">
+</head>
+<body>
+<header>
+  <h1>Windows 验证清单 <small>结果只存在这台电脑的浏览器里,不上传</small></h1>
+  <div id="statusbar">
+    <a class="btn" href="/">回到控制台</a>
+  </div>
+</header>
+<main>
+  <div class="cards wc-top">
+    <div class="card"><div class="card-title">进度</div><div id="wc-progress" class="big">-</div></div>
+    <div class="card"><div class="card-title">通过 / 失败</div><div id="wc-counts" class="big">-</div></div>
+    <div class="card wc-env">
+      <div class="card-title">测试环境(导出时带上)</div>
+      <label>Windows 版本 <input id="wc-os" placeholder="如 Windows 11 23H2 中文"></label>
+      <label>版本/构建 <input id="wc-build" placeholder="如 APTGuard.exe 0.x,或源码 + Python 3.x"></label>
+      <label>测试人 <input id="wc-who"></label>
+    </div>
+  </div>
+  <div class="wc-bar">
+    <select id="wc-filter">
+      <option value="all">全部</option>
+      <option value="todo">未做</option>
+      <option value="pass">通过</option>
+      <option value="fail">失败</option>
+      <option value="skip">跳过</option>
+    </select>
+    <button id="wc-export">导出 Markdown</button>
+    <button id="wc-copy">复制结果</button>
+    <button id="wc-reset" class="danger">清空全部</button>
+  </div>
+  <p class="hint">在隔离测试机上做。失败时一定写备注:命令、报错原文、截图文件名。规则的检出率与误报率不在这里测。</p>
+  <div id="wc-list"></div>
+  <pre id="wc-out" style="display:none"></pre>
+</main>
+<script src="wincheck-data.js"></script>
+<script src="wincheck.js"></script>
+</body>
+</html>

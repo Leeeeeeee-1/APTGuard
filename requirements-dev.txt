@@ -1,0 +1,3 @@
+# Test-only dependencies (not needed to run APTGuard).
+# Real-browser UI tests: python -m unittest tests.ui.test_timeline_ui -v
+websockets>=12

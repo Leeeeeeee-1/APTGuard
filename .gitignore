@@ -1,0 +1,42 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# ---- things APTGuard writes while it runs: never commit these ----
+# (they hold local paths, captured traffic, IOC data, or quarantined files)
+audit.log.jsonl
+audit.log.jsonl.tmp
+config.json
+iocs.json
+reports/
+pcap_uploads/
+quarantine/
+ai_rules/
+aptguard_report*.html
+aptguard_report*.json
+*.pcap
+*.pcapng
+*.aptguard.tmp
+.aptguard/
+
+# ---- packaging output ----
+build/
+dist/
+*.spec.bak
+*.exe
+
+# ---- OS / editor noise ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# ---- test scratch ----
+.coverage
+htmlcov/

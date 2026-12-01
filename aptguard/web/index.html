@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APTGuard 终端 APT 检测控制台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>APTGuard <small>本地 APT 检测 / 可视化 / 应急响应</small></h1>
+  <div id="statusbar">
+    <span id="risk-chip" class="chip">加载中…</span>
+    <span id="mode-chip" class="chip"></span>
+    <button id="refresh">刷新分析</button>
+    <button id="report">生成报告</button>
+    <input type="file" id="pcapfile" accept=".pcap,.pcapng" style="display:none">
+    <button id="uploadbtn">导入 pcap</button>
+    <a class="btn" href="wincheck.html" target="_blank" rel="noopener">Windows 验证清单</a>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="overview" class="active">概览</button>
+  <button data-tab="alerts">告警</button>
+  <button data-tab="topology">拓扑</button>
+  <button data-tab="dns">DNS</button>
+  <button data-tab="flows">会话</button>
+  <button data-tab="forensics">系统取证</button>
+  <button data-tab="ai">AI 会话</button>
+  <button data-tab="aitools">AI 工具</button>
+  <button data-tab="audit">处置日志</button>
+</nav>
+
+<main>
+  <section id="tab-overview" class="tab active">
+    <div class="cards">
+      <div class="card"><div class="card-title">风险评分</div><div id="risk-score" class="big">-</div></div>
+      <div class="card"><div class="card-title">告警总数</div><div id="alert-count" class="big">-</div></div>
+      <div class="card"><div class="card-title">会话数</div><div id="flow-count" class="big">-</div></div>
+      <div class="card"><div class="card-title">最高攻击链评分</div><div id="chain-score" class="big">-</div></div>
+    </div>
+    <div class="chart-grid">
+      <div id="chart-timeline" class="chart"></div>
+      <div id="chart-proto" class="chart"></div>
+      <div id="chart-ports" class="chart"></div>
+      <div id="chart-severity" class="chart"></div>
+      <div id="chart-heat" class="chart"></div>
+      <div id="chart-gauge" class="chart"></div>
+    </div>
+    <h2>攻击链</h2>
+    <div id="chains"></div>
+    <h2>攻击链时间线</h2>
+    <div class="tl-bar">
+      <label for="tl-select">选择攻击链</label>
+      <select id="tl-select"></select>
+      <span id="tl-note" class="hint"></span>
+    </div>
+    <div id="chart-chain-timeline" class="chart tl-chart"></div>
+    <p class="hint tl-key">纵轴为 ATT&amp;CK 战术阶段,横轴为时间。
+      &#9670; AI 会话风险 &nbsp;&#9679; 其他来源 &nbsp;|&nbsp; 颜色 = 严重度:
+      <span class="sw" style="background:#ff5370"></span>严重
+      <span class="sw" style="background:#ff8a65"></span>高
+      <span class="sw" style="background:#ffca28"></span>中
+      <span class="sw" style="background:#66bb6a"></span>低
+      &nbsp;|&nbsp; 左侧灰底区的虚线空心点 = 告警自身没有时间戳,只表示属于这条链,位置不代表先后。</p>
+  </section>
+
+  <section id="tab-alerts" class="tab">
+    <div id="alerts"></div>
+  </section>
+
+  <section id="tab-topology" class="tab">
+    <div id="chart-topo" class="chart big-chart"></div>
+    <p class="hint">节点: 主机 / 进程 / 域名 / 远端 IP(红色为命中情报)。</p>
+  </section>
+
+  <section id="tab-dns" class="tab">
+    <table id="dns-table"><thead><tr><th>域名</th><th>查询</th><th>响应</th>
+      <th>类型</th><th>IP</th><th>归属</th><th>NXDOMAIN</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="tab-flows" class="tab">
+    <div id="flow-pager"></div>
+    <table id="flow-table"><thead><tr><th>本地</th><th>远端</th><th>协议</th>
+      <th>端口</th><th>报文</th><th>字节</th><th>出站</th><th>进程</th><th>标记</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="tab-forensics" class="tab">
+    <div id="forensics"></div>
+  </section>
+
+  <section id="tab-ai" class="tab">
+    <div id="ai-summary" class="hint"></div>
+    <div id="ai-findings"></div>
+  </section>
+
+  <section id="tab-aitools" class="tab">
+    <div class="tl-bar">
+      <span id="at-summary" class="hint"></span>
+      <button id="at-rescan">重新扫描</button>
+    </div>
+    <p class="hint">这里列出本机 AI 工具装的技能和 MCP 服务,并做静态扫描(只读文件,不运行任何东西)。
+      <b>隔离是可以还原的</b>:先「预览」看会改什么,确认后再「隔离」;不满意随时在下面的保险库里「还原」。
+      工具不会替你更换密钥,隔离后请看「处置清单」。</p>
+    <div id="at-problems"></div>
+    <table id="at-table"><thead><tr><th>判定</th><th>类型</th><th>工具</th><th>名称</th>
+      <th>命中</th><th>位置</th><th>操作</th></tr></thead><tbody></tbody></table>
+    <div id="at-detail"></div>
+    <h2>保险库(已隔离,可还原)</h2>
+    <table id="at-vault"><thead><tr><th>时间</th><th>类型</th><th>工具</th><th>名称</th>
+      <th>原位置</th><th>操作</th></tr></thead><tbody></tbody></table>
+    <pre id="at-plan" class="plan" style="display:none"></pre>
+    <div id="at-stop" class="hint" style="display:none;margin:8px 0">
+      <span></span>
+      <button id="at-stop-go" class="danger">结束这些进程</button>
+      <button id="at-stop-force" class="danger" style="display:none">强制结束</button>
+    </div>
+    <div id="at-checklist"></div>
+  </section>
+
+  <section id="tab-audit" class="tab">
+    <table id="audit-table"><thead><tr><th>时间</th><th>动作</th><th>参数</th>
+      <th>结果</th><th>提权</th><th>降级</th><th>输出</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<!-- ECharts: local file preferred (offline); CDN fallback for dev convenience -->
+<script src="echarts.min.js" onerror="window.__noEcharts=true"></script>
+<script>
+if(window.__noEcharts){
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
+  s.onerror=function(){window.__noEchartsFinal=true;};
+  document.head.appendChild(s);
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>

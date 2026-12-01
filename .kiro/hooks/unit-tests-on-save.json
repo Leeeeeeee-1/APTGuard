@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "unit-tests-on-save",
+      "trigger": "PostFileSave",
+      "matcher": "\\.py$",
+      "action": {
+        "type": "command",
+        "command": "python3 -W error::ResourceWarning -m unittest discover -s tests"
+      }
+    }
+  ]
+}
